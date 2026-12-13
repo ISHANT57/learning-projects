@@ -12,6 +12,23 @@ This is a design prototype: "Add to order", the bag and the nav links are not wi
 
 ## Files
 
-`index.html` is the whole page: HTML, CSS and JavaScript in one file, with the Gelasio, Montserrat and Inter fonts embedded. The videos and stills load from a CDN, so it needs an internet connection.
+`index.html` is the whole page: HTML, CSS and JavaScript in one file, with the Gelasio, Montserrat and Inter fonts embedded.
+
+`media/` holds the three build clips, re-encoded from the 1920x1080 originals (about 5 MB each) with H.264 at CRF 27 and `+faststart`:
+
+| Clip | 1080p (desktop) | 720p (phones, short screens) |
+|---|---|---|
+| bibimbap | 1.5 MB | 0.8 MB |
+| dumplings | 1.3 MB | 0.7 MB |
+| chicken | 1.8 MB | 0.9 MB |
+
+The page picks 720p when the screen is at most 820 px wide, at most 500 px tall, or portrait narrower than 3:4, and loads the clips one at a time in section order. The start and end stills still load from the image CDN, so the page needs an internet connection.
+
+## Layouts
+
+- Widescreen desktops: full-bleed scene, copy on the left.
+- 4:3, 5:4 and other boxy screens: the scene sits in a 16:9 band along the bottom with a faded top edge, so the dish stays whole and clear of the copy.
+- Phones and portrait tablets: copy on top, dish in the lower part of the screen.
+- Phones in landscape: compact layout sized from the screen height.
 
 `window.__menu` exposes `goTo(i)`, `step(dir)`, `build(i)` and `idx` for testing in the console.
