@@ -1,9 +1,9 @@
-# Publishes only the two teardown pages to GitHub Pages: the laptop (at / and /laptop/) and the phone (at /phone/).
-name: Deploy teardown pages to GitHub Pages
+# Publishes to GitHub Pages: the laptop teardown (at / and /laptop/), the phone teardown (at /phone/) and the Seoul Street menu (at /seoul-street/).
+name: Deploy pages to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['laptop-teardown/laptop-teardown.html', 'nord-ce4-lite-teardown/nord-teardown.html', '.github/workflows/pages.yml']
+    paths: ['laptop-teardown/laptop-teardown.html', 'nord-ce4-lite-teardown/nord-teardown.html', 'seoul-street-menu/index.html', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,10 +21,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p _site/laptop _site/phone
+          mkdir -p _site/laptop _site/phone _site/seoul-street
           cp laptop-teardown/laptop-teardown.html _site/index.html
           cp laptop-teardown/laptop-teardown.html _site/laptop/index.html
           cp nord-ce4-lite-teardown/nord-teardown.html _site/phone/index.html
+          cp seoul-street-menu/index.html _site/seoul-street/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
